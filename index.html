@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Renaldi & Naila</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #ffffff, #f8f5f0);
+    overflow-x: hidden;
+}
+
+/* ===== ENVELOPE SCREEN ===== */
+#envelope-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #ffffff, #f8f5f0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: white;
+    border: 2px solid #C6A75E;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(198,167,94,0.3);
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #C6A75E;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: 1s;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 70px;
+    font-family: 'Playfair Display', serif;
+    color: #9E7C2E;
+}
+
+.open-btn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    background: linear-gradient(45deg,#C6A75E,#9E7C2E);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* ===== MAIN CONTENT ===== */
+#main-content {
+    display: none;
+    text-align: center;
+    color: #444;
+}
+
+.section {
+    padding: 70px 20px;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #9E7C2E;
+}
+
+.gold-line {
+    width: 80px;
+    height: 2px;
+    background: #C6A75E;
+    margin: 20px auto;
+}
+
+.button {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    background: linear-gradient(45deg,#C6A75E,#9E7C2E);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+}
+
+footer {
+    padding: 30px;
+    background: #C6A75E;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<!-- ENVELOPE OPENING -->
+<div id="envelope-screen">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="envelope-text">
+            The Wedding Of<br>
+            Renaldi & Naila
+        </div>
+    </div>
+    <button class="open-btn" onclick="openInvitation()">Buka Undangan</button>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b1c1b84c.mp3?filename=wedding-romantic-113193.mp3" type="audio/mp3">
+</audio>
+
+<!-- MAIN CONTENT -->
+<div id="main-content">
+
+<div class="section">
+    <h1>The Wedding Of</h1>
+    <div class="gold-line"></div>
+    <h2>Renaldi & Naila</h2>
+    <p>04 • 04 • 2026</p>
+</div>
+
+<div class="section">
+    <h2>Wedding Event</h2>
+    <div class="gold-line"></div>
+    <p><b>Akad:</b> 10.00 WITA</p>
+    <p><b>Resepsi:</b> 19.00 WITA</p>
+    <p>Desa Ogoamas I<br>Kec. Sojol Utara<br>Kab. Donggala</p>
+
+    <a href="https://maps.google.com" target="_blank" class="button">
+        Buka Google Maps
+    </a>
+</div>
+
+<div class="section">
+    <a href="https://wa.me/628XXXXXXXXXX" target="_blank" class="button">
+        RSVP via WhatsApp
+    </a>
+</div>
+
+<footer>
+    © 2026 Renaldi & Naila
+</footer>
+
+</div>
+
+<script>
+function openInvitation() {
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(function(){
+        document.getElementById("envelope-screen").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+        document.getElementById("music").play();
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
